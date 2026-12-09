@@ -186,6 +186,28 @@
   .insight b{color:var(--amber-2);}
 
   .toggle-wrap{display:flex; align-items:center; gap:10px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace; font-size:12px; color:var(--muted);}
+
+  /* ===== PAGE SWITCHER + EUR ADDITIONS ===== */
+  [hidden]{display:none !important;}
+  .h1-update{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace; font-size:13px; font-weight:400; font-style:normal; letter-spacing:.04em; color:var(--amber-2); opacity:.8; white-space:nowrap; margin-left:6px; vertical-align:middle;}
+  .two-col > *, .grid > *{min-width:0;}
+  .tablewrap{overflow-x:auto;}
+  .pageswitch{display:flex; gap:4px; background:rgba(255,255,255,.08); padding:4px; border-radius:10px; margin:0 12px;}
+  .pagebtn{
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace; font-size:11.5px; letter-spacing:.02em;
+    color:#B9C2D6; background:transparent; border:0; padding:8px 12px; border-radius:7px; cursor:pointer; white-space:nowrap; transition:.15s;
+  }
+  .pagebtn:hover{color:var(--amber-2);}
+  .pagebtn.active{background:var(--amber); color:var(--navy); font-weight:700;}
+  .hstat .dl{font-size:11px; color:#7FD1A0; margin-top:6px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;}
+  .chip{display:inline-block; font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace; font-size:11px; font-weight:700; padding:2px 7px; border-radius:10px; margin-right:4px;}
+  .chip.up{background:#DDF1E6; color:#1F6B49;}
+  .chip.down{background:#F4DCDF; color:#8C2F39;}
+  @media(max-width:900px){
+    .topnav{height:auto; flex-wrap:wrap; padding:10px 16px; gap:8px;}
+    .pageswitch{margin:0;}
+    .navlinks{width:100%;}
+  }
 </style>
 <script>
 /*!
@@ -209,7 +231,11 @@
 
 <nav class="topnav">
   <div class="brand">KM<span>B</span> · IB RESULT DASHBOARD</div>
-  <div class="navlinks">
+  <div class="pageswitch" role="tablist" aria-label="Choose report page">
+    <button class="pagebtn active" data-page="eur" role="tab">After EUR · Sep 2026</button>
+    <button class="pagebtn" data-page="orig" role="tab">Original results</button>
+  </div>
+  <div class="navlinks" id="nav-orig" hidden>
     <a href="javascript:void(0)" data-target="overview">Overview</a>
     <a href="javascript:void(0)" data-target="distribution">Distribution</a>
     <a href="javascript:void(0)" data-target="programs">Programs</a>
@@ -218,8 +244,17 @@
     <a href="javascript:void(0)" data-target="ee-tok">EE / TOK</a>
     <a href="javascript:void(0)" data-target="trends">3-Year Trend</a>
   </div>
+  <div class="navlinks" id="nav-eur">
+    <a href="javascript:void(0)" data-target="e-changes">What changed</a>
+    <a href="javascript:void(0)" data-target="e-bands">Bands</a>
+    <a href="javascript:void(0)" data-target="e-programs">Programs</a>
+    <a href="javascript:void(0)" data-target="e-ses">Socioeconomic</a>
+    <a href="javascript:void(0)" data-target="e-subjects">Subjects</a>
+    <a href="javascript:void(0)" data-target="e-core">EE / TOK</a>
+  </div>
 </nav>
 
+<div id="page-orig" hidden>
 <header class="hero">
   <div class="hero-inner">
     <div class="eyebrow">IB Exam May 2026 Result Analysis · IB Diploma Programme</div>
@@ -403,6 +438,171 @@
   KOLEJ MARA BANTING · IB DIPLOMA PROGRAMME · MAY 2026 EXAMINATION SESSION<br>
   <strong>Bahagian Pendidikan Tinggi MARA</strong> — Dashboard generated for internal reporting use
 </footer>
+</div>
+
+<div id="page-eur">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">IB Exam May 2026 Result Analysis · IB Diploma Programme</div>
+    <h1>Analysis after EUR <span class="h1-update">(update: September 2026)</span></h1>
+    <p class="sub">Updated results for all 264 candidates after the IB Enquiry upon Results (EUR). Every candidate still holds the Diploma — this page shows the post-EUR picture by point score, programme, country track, socioeconomic band, subject and core components, and what moved compared with the original results.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">264</div><div class="lbl">CANDIDATES</div></div>
+      <div class="hstat"><div class="num">100%</div><div class="lbl">DIPLOMA AWARDED</div></div>
+      <div class="hstat"><div class="num">37.6</div><div class="lbl">AVERAGE POINTS</div></div>
+      <div class="hstat"><div class="num">38</div><div class="lbl">MODE</div></div>
+      <div class="hstat"><div class="num">88.3%</div><div class="lbl">≥ 35 PTS (QUALIFIED)</div><div class="dl">▲ from 87.1%</div></div>
+      <div class="hstat"><div class="num">70</div><div class="lbl">≥ 40 PTS (EXCELLENT)</div><div class="dl">▲ from 69</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="e-changes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">01</span><h2>What EUR Changed</h2></div>
+      <p>Original results compared with results after EUR. Green means a gain, red a drop.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="accent-bar"></div>
+        <div class="kicker">✈ Qualified (≥35 pts)</div>
+        <div class="big">233</div>
+        <div class="note"><span class="chip up">▲ +3</span> was 230 · 88.3% of cohort (was 87.1%)</div>
+      </div>
+      <div class="card"><div class="accent-bar"></div>
+        <div class="kicker">⭐ Excellent (≥40 pts)</div>
+        <div class="big">70</div>
+        <div class="note"><span class="chip up">▲ +1</span> was 69 · 26.5% of cohort (was 26.1%)</div>
+      </div>
+      <div class="card"><div class="accent-bar"></div>
+        <div class="kicker">🎓 Perfect 45/45</div>
+        <div class="big">2</div>
+        <div class="note"><span class="chip up">▲ +1</span> was 1 · 44 pts now 3 <span class="chip down">▼ −1</span></div>
+      </div>
+      <div class="card"><div class="accent-bar"></div>
+        <div class="kicker">Satisfactory (30–34 pts)</div>
+        <div class="big">31</div>
+        <div class="note"><span class="chip up">▼ −3</span> was 34 · average moved from 37.58 to 37.63</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px;">
+      <h3>Candidates by Exact Point Score (45 → 30)</h3>
+      <div class="desc">Switch view to see the post-EUR distribution, both versions side by side, or the net change per point.</div>
+      <div class="tabs" id="e-pts-tabs">
+        <div class="tab active" data-mode="after">After EUR</div>
+        <div class="tab" data-mode="compare">Before vs After</div>
+        <div class="tab" data-mode="change">Change (+/−)</div>
+      </div>
+      <div class="chart-box" style="height:340px;"><canvas id="e_pointsChart"></canvas></div>
+      <div class="insight">Net movement is zero — the same 264 candidates moved between points. The biggest shift is at <b>33 pts (−4)</b>, with gains at <b>35 and 34 pts (+2 each)</b>, which is what lifts the ≥35 count from 230 to 233. One more candidate now sits at <b>45</b> and one at <b>40</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="e-bands" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">02</span><h2>Achievement Band Split</h2></div>
+      <p>Excellent (≥40) · Good (35–39) · Satisfactory (30–34) · Ordinary (&lt;30)</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>After EUR</h3>
+        <div class="desc">Share of 264 candidates in each band.</div>
+        <div class="chart-box" style="height:300px;"><canvas id="e_bandDonut"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Before vs After by Band</h3>
+        <div class="desc">Students per band, with the change from EUR.</div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Band</th><th class="num-cell">Before</th><th class="num-cell">After</th><th class="num-cell">Change</th><th class="num-cell">% After</th></tr></thead>
+          <tbody id="e_bandTable"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e-programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">03</span><h2>Programme &amp; Destination Breakdown</h2></div>
+      <p>SAINS IKHTISAS vs SAINS, and the ten pre-departure country tracks — each compared with the original results.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Achievement Band by Programme</h3>
+        <div class="desc">133 candidates in SAINS IKHTISAS, 131 in SAINS (after EUR).</div>
+        <div class="chart-box" style="height:300px;"><canvas id="e_programChart"></canvas></div>
+        <div class="insight">SAINS IKHTISAS: Satisfactory <b>16 → 13</b>, Good <b>90 → 93</b>. SAINS: Good <b>71 → 70</b>, Excellent <b>42 → 43</b>.</div>
+      </div>
+      <div class="panel">
+        <h3>Country Track Explorer</h3>
+        <div class="desc">Pick a track to compare its bands before and after EUR.</div>
+        <select id="e_countrySelect" class="filter-select" style="width:100%; margin-bottom:16px;"></select>
+        <div class="chart-box" style="height:250px;"><canvas id="e_countryChart"></canvas></div>
+        <div id="e_countryInsight" class="insight"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e-ses" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">04</span><h2>Socioeconomic Status Analysis</h2></div>
+      <p>Achievement bands across Miskin Tegar, Miskin, B40, M40 and T20 groups after EUR.</p>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="e-ses-tabs">
+        <div class="tab active" data-mode="count">Stacked Count</div>
+        <div class="tab" data-mode="percent">100% Stacked (Share)</div>
+      </div>
+      <div class="chart-box" style="height:380px;"><canvas id="e_sesChart"></canvas></div>
+      <div class="legend-row" id="e_sesLegend"></div>
+      <div class="insight">Only two groups changed after EUR: <b>M40-M4</b> (Satisfactory 3 → 2, Good 21 → 22) and <b>T20-T2</b> (Satisfactory 14 → 12, Good 52 → 53, Excellent 31 → 32). Every other group is unchanged.</div>
+    </div>
+  </div>
+</section>
+
+<section id="e-subjects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">05</span><h2>Subject-Level Performance</h2></div>
+      <p>Average grade (1–7 scale) per subject after EUR, against the original 2026 averages.</p>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="e-subj-tabs">
+        <div class="tab active" data-mode="after">After EUR</div>
+        <div class="tab" data-mode="compare">Before vs After</div>
+        <div class="tab" data-mode="change">Change</div>
+      </div>
+      <div class="chart-box" style="height:440px;"><canvas id="e_subjectChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="e-core" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">06</span><h2>Extended Essay, TOK &amp; Bonus Points</h2></div>
+      <p>Grade distributions after EUR, shown against the original results.</p>
+    </div>
+    <div class="grid g3">
+      <div class="panel"><h3>Theory of Knowledge</h3><div class="chart-box" style="height:240px;"><canvas id="e_tokChart"></canvas></div></div>
+      <div class="panel"><h3>Extended Essay</h3><div class="chart-box" style="height:240px;"><canvas id="e_eeChart"></canvas></div></div>
+      <div class="panel"><h3>Bonus Points Awarded</h3><div class="chart-box" style="height:240px;"><canvas id="e_bonusChart"></canvas></div></div>
+    </div>
+    <div class="insight">TOK grade A <b>64 → 65</b> and C <b>41 → 40</b>. Extended Essay A <b>75 → 76</b>, B <b>120 → 119</b>, C <b>65 → 66</b>, D <b>4 → 3</b>. Bonus points: 3 pts <b>93 → 94</b>, 0 pts <b>2 → 1</b>.</div>
+  </div>
+</section>
+
+<footer>
+  KOLEJ MARA BANTING · IB DIPLOMA PROGRAMME · MAY 2026 · ANALYSIS AFTER EUR (UPDATE: SEPTEMBER 2026)<br>
+  <strong>Bahagian Pendidikan Tinggi MARA</strong> — Dashboard generated for internal reporting use
+</footer>
+</div>
+
 
 <script>
 document.querySelectorAll('.navlinks a').forEach(link=>{
@@ -696,6 +896,261 @@ new Chart(document.getElementById('worldChart'), {
     scales:{ y:{title:{display:true,text:'Average IB Points'}, grid:{color:'#EFE7D2'}}, x:{grid:{display:false}} }
   }
 });
+
+/* =====================================================
+   PAGE SWITCHER + ANALYSIS AFTER EUR
+   ===================================================== */
+const EUR = {};
+EUR.points = [45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30];
+EUR.before = [1,4,7,13,16,28,27,42,36,32,24,8,10,6,9,1];
+EUR.after  = [2,3,7,13,16,29,27,41,36,33,26,10,6,5,9,1];
+const GREEN = '#2F7D5B';
+const bandNames = ['Ordinary','Satisfactory','Good','Excellent'];
+
+EUR.country = [
+  {name:'UK · SAINS IKHTISAS',        b:[0,0,15,3],  a:[0,0,15,3]},
+  {name:'Ireland · SAINS IKHTISAS',   b:[0,8,21,2],  a:[0,6,23,2]},
+  {name:'Australia · SAINS IKHTISAS', b:[0,5,36,17], a:[0,5,36,17]},
+  {name:'Canada · SAINS IKHTISAS',    b:[0,2,5,1],   a:[0,1,6,1]},
+  {name:'United States · SAINS IKHTISAS', b:[0,1,13,4], a:[0,1,13,4]},
+  {name:'Australia · SAINS (Kesihatan & Komputer)', b:[0,8,27,19], a:[0,8,26,20]},
+  {name:'Ireland · SAINS (Kesihatan & Komputer)',   b:[0,2,18,10], a:[0,2,18,10]},
+  {name:'United States · SAINS (Kesihatan & Komputer)', b:[0,1,4,3], a:[0,1,4,3]},
+  {name:'Canada · SAINS (Kesihatan & Komputer)',    b:[0,5,10,2],  a:[0,5,10,2]},
+  {name:'UK · SAINS (Kesihatan & Komputer)',        b:[0,2,12,8],  a:[0,2,12,8]}
+];
+EUR.programme = { labels:['SAINS IKHTISAS','SAINS'],
+  before:{Ordinary:[0,0],Satisfactory:[16,18],Good:[90,71],Excellent:[27,42]},
+  after: {Ordinary:[0,0],Satisfactory:[13,18],Good:[93,70],Excellent:[27,43]} };
+EUR.sesBefore = { Ordinary:[0,0,0,0,0,0,0,0,0,0,0], Satisfactory:[1,2,0,1,2,1,1,2,3,7,14], Good:[9,10,5,2,4,9,9,18,21,22,52], Excellent:[5,4,2,2,0,3,0,7,2,13,31] };
+EUR.sesAfter  = { Ordinary:[0,0,0,0,0,0,0,0,0,0,0], Satisfactory:[1,2,0,1,2,1,1,2,2,7,12], Good:[9,10,5,2,4,9,9,18,22,22,53], Excellent:[5,4,2,2,0,3,0,7,2,13,32] };
+EUR.subjects = [
+  {n:'MALAY A SL',b:6.19,a:6.20,c:264},{n:'ENG B HL',b:6.13,a:6.13,c:254},{n:'ENG B SL',b:6.60,a:6.60,c:10},
+  {n:'B MGT SL',b:6.24,a:6.24,c:123},{n:'B MGT HL',b:5.95,a:5.95,c:55},{n:'CHEM SL',b:5.94,a:5.95,c:64},
+  {n:'CHEM HL',b:5.70,a:5.72,c:67},{n:'D SOC SL',b:5.77,a:5.77,c:79},{n:'PHY HL',b:5.03,a:5.05,c:63},
+  {n:'PHY SL',b:6.09,a:6.09,c:11},{n:'BIO HL',b:5.95,a:5.95,c:57},{n:'MATH (MAA HL)',b:5.16,a:5.16,c:83},
+  {n:'MATH (MAI HL)',b:5.84,a:5.86,c:119},{n:'MATH (MAA SL)',b:5.90,a:5.90,c:62},{n:'ECON HL',b:5.76,a:5.77,c:94},
+  {n:'ECON SL',b:6.02,a:6.02,c:46},{n:'ESS SL',b:5.41,a:5.41,c:133}
+];
+EUR.tok   = { labels:['A','B','C','D'], b:[64,159,41,0],  a:[65,159,40,0] };
+EUR.ee    = { labels:['A','B','C','D'], b:[75,120,65,4],  a:[76,119,66,3] };
+EUR.bonus = { labels:['3 pts','2 pts','1 pt','0 pts'], b:[93,155,14,2], a:[94,155,14,1] };
+
+const eurCharts = {};
+let eurReady = false;
+
+function sgn(n){ return n>0 ? '+'+n : (n<0 ? '−'+Math.abs(n) : '0'); }
+
+function renderEurPoints(mode){
+  if(eurCharts.pts) eurCharts.pts.destroy();
+  const labels = EUR.points;
+  let datasets, legend=false, yTitle='Students';
+  if(mode==='after'){
+    datasets=[{label:'After EUR', data:EUR.after, backgroundColor:EUR.points.map(p=>bandColors[bandOfPoint(p)]), borderRadius:4, maxBarThickness:28}];
+  } else if(mode==='compare'){
+    legend=true;
+    datasets=[{label:'Before EUR', data:EUR.before, backgroundColor:COLORS.satisfactory, borderRadius:3},
+              {label:'After EUR',  data:EUR.after,  backgroundColor:COLORS.navy, borderRadius:3}];
+  } else {
+    yTitle='Change in students';
+    const d = EUR.after.map((v,i)=>v-EUR.before[i]);
+    datasets=[{label:'Change', data:d, backgroundColor:d.map(v=>v>0?GREEN:(v<0?COLORS.maroon:'#CBBF9D')), borderRadius:4, maxBarThickness:28}];
+  }
+  eurCharts.pts = new Chart(document.getElementById('e_pointsChart'),{
+    type:'bar', data:{labels,datasets},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:legend,position:'top',labels:{boxWidth:10}},
+        tooltip:{callbacks:{
+          title:i=>`${i[0].label} points`,
+          label:i=>{
+            const k=i.dataIndex;
+            if(mode==='change') return `Change: ${sgn(i.raw)} (${EUR.before[k]} → ${EUR.after[k]})`;
+            if(mode==='after')  return `${i.raw} students · ${bandOfPoint(EUR.points[k])}`;
+            return `${i.dataset.label}: ${i.raw}`;
+          }}}},
+      scales:{x:{title:{display:true,text:'IB Point Score'},grid:{display:false}},
+              y:{title:{display:true,text:yTitle},grid:{color:'#EFE7D2'},ticks:{precision:0}}}}
+  });
+}
+
+function renderEurSubjects(mode){
+  if(eurCharts.subj) eurCharts.subj.destroy();
+  let list = EUR.subjects.slice();
+  let datasets, xmin=4.5, xmax=7, xTitle='Average Grade (1–7 scale)', legend=false;
+  if(mode==='after'){
+    datasets=[{label:'After EUR', data:list.map(s=>s.a), backgroundColor:COLORS.navy, borderRadius:4}];
+  } else if(mode==='compare'){
+    legend=true;
+    datasets=[{label:'Before EUR', data:list.map(s=>s.b), backgroundColor:COLORS.satisfactory, borderRadius:4},
+              {label:'After EUR',  data:list.map(s=>s.a), backgroundColor:COLORS.amber, borderRadius:4}];
+  } else {
+    list = list.slice().sort((x,y)=>(y.a-y.b)-(x.a-x.b));
+    const d = list.map(s=>+(s.a-s.b).toFixed(2));
+    datasets=[{label:'Change', data:d, backgroundColor:d.map(v=>v>0?GREEN:(v<0?COLORS.maroon:'#CBBF9D')), borderRadius:4}];
+    xmin=-0.05; xmax=0.05; xTitle='Change in average grade';
+  }
+  eurCharts.subj = new Chart(document.getElementById('e_subjectChart'),{
+    type:'bar', data:{labels:list.map(s=>s.n),datasets},
+    options:{responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      plugins:{legend:{display:legend,position:'top'},
+        tooltip:{callbacks:{label:i=>{
+          const s=list[i.dataIndex];
+          if(mode==='change') return `${sgn(+(s.a-s.b).toFixed(2))} (${s.b.toFixed(2)} → ${s.a.toFixed(2)}) · n = ${s.c}`;
+          return `${i.dataset.label}: ${i.raw.toFixed(2)} · n = ${s.c}`;
+        }}}},
+      scales:{x:{min:xmin,max:xmax,title:{display:true,text:xTitle},grid:{color:'#EFE7D2'}},y:{grid:{display:false}}}}
+  });
+}
+
+function renderEurSes(mode){
+  if(eurCharts.ses) eurCharts.ses.destroy();
+  const totals = sesLabels.map((_,i)=>bandNames.reduce((t,b)=>t+EUR.sesAfter[b][i],0));
+  const datasets = bandNames.map(b=>({
+    label:b, backgroundColor:bandColors[b], stack:'s', borderRadius:3,
+    data: mode==='count' ? EUR.sesAfter[b] : EUR.sesAfter[b].map((v,i)=>totals[i]?+(v/totals[i]*100).toFixed(1):0)
+  }));
+  eurCharts.ses = new Chart(document.getElementById('e_sesChart'),{
+    type:'bar', data:{labels:sesLabels,datasets},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:i=>{
+          const k=i.dataIndex, b=i.dataset.label, was=EUR.sesBefore[b][k], now=EUR.sesAfter[b][k];
+          const chg = now!==was ? `  (was ${was})` : '';
+          return mode==='percent' ? `${b}: ${i.raw}% · ${now} students${chg}` : `${b}: ${now} students${chg}`;
+        }}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:10}}},
+              y:{stacked:true,grid:{color:'#DED3B4'},max:mode==='percent'?100:undefined,
+                 ticks:{callback:v=>mode==='percent'?v+'%':v}}}}
+  });
+}
+
+function miniCompare(id, d){
+  return new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels:d.labels, datasets:[
+      {label:'Before EUR', data:d.b, backgroundColor:COLORS.satisfactory, borderRadius:4},
+      {label:'After EUR',  data:d.a, backgroundColor:COLORS.navy, borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},
+      scales:{x:{grid:{display:false}}, y:{grid:{color:'#EFE7D2'},ticks:{precision:0}}}}
+  });
+}
+
+function renderEurCountry(idx){
+  const c = EUR.country[idx];
+  if(eurCharts.country) eurCharts.country.destroy();
+  eurCharts.country = new Chart(document.getElementById('e_countryChart'),{
+    type:'bar',
+    data:{labels:bandNames, datasets:[
+      {label:'Before EUR', data:c.b, backgroundColor:COLORS.satisfactory, borderRadius:4},
+      {label:'After EUR',  data:c.a, backgroundColor:COLORS.navy, borderRadius:4}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},
+      scales:{x:{grid:{display:false}}, y:{grid:{color:'#EFE7D2'},ticks:{precision:0}}}}
+  });
+  const total = c.a.reduce((x,y)=>x+y,0);
+  const diffs = bandNames.map((b,i)=>c.a[i]!==c.b[i] ? `${b} ${c.b[i]} → ${c.a[i]}` : null).filter(Boolean);
+  document.getElementById('e_countryInsight').innerHTML =
+    `<b>${c.name}</b> — ${total} candidates. <b>${(c.a[3]/total*100).toFixed(0)}%</b> Excellent, ${((c.a[2]+c.a[3])/total*100).toFixed(0)}% Good or above. ` +
+    (diffs.length ? `Changed by EUR: <b>${diffs.join(', ')}</b>.` : `No change after EUR.`);
+}
+
+function initEur(){
+  if(eurReady) return; eurReady = true;
+
+  renderEurPoints('after');
+  document.querySelectorAll('#e-pts-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('#e-pts-tabs .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); renderEurPoints(t.dataset.mode);
+  }));
+
+  // Band donut + table
+  const bandAfter = [70,163,31,0], bandBefore = [69,161,34,0];
+  const bandLabels = ['Excellent','Good','Satisfactory','Ordinary'];
+  new Chart(document.getElementById('e_bandDonut'),{
+    type:'doughnut',
+    data:{labels:['Excellent (≥40)','Good (35–39)','Satisfactory (30–34)','Ordinary (<30)'],
+      datasets:[{data:bandAfter, backgroundColor:bandLabels.map(b=>bandColors[b]), borderWidth:3, borderColor:'#fff'}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:14,font:{size:11}}},
+        tooltip:{callbacks:{label:i=>`${i.label}: ${i.raw} students (${(i.raw/264*100).toFixed(1)}%)`}}}}
+  });
+  const tb = document.getElementById('e_bandTable');
+  bandLabels.forEach((b,i)=>{
+    const d = bandAfter[i]-bandBefore[i];
+    const cls = d===0 ? '' : ((b==='Satisfactory'||b==='Ordinary') ? (d<0?'up':'down') : (d>0?'up':'down'));
+    tb.insertAdjacentHTML('beforeend',
+      `<tr><td><span class="swatch" style="background:${bandColors[b]}"></span>${b}</td>
+       <td class="num-cell">${bandBefore[i]}</td><td class="num-cell"><b>${bandAfter[i]}</b></td>
+       <td class="num-cell">${d===0?'–':`<span class="chip ${cls}">${sgn(d)}</span>`}</td>
+       <td class="num-cell">${(bandAfter[i]/264*100).toFixed(1)}%</td></tr>`);
+  });
+  tb.insertAdjacentHTML('beforeend',
+    `<tr><td><b>Total</b></td><td class="num-cell">264</td><td class="num-cell"><b>264</b></td><td class="num-cell">–</td><td class="num-cell">100.0%</td></tr>`);
+
+  // Programme
+  const P = EUR.programme;
+  eurCharts.prog = new Chart(document.getElementById('e_programChart'),{
+    type:'bar',
+    data:{labels:P.labels, datasets:bandNames.map(b=>({label:b,data:P.after[b],backgroundColor:bandColors[b],stack:'s',borderRadius:3}))},
+    options:{responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},
+        tooltip:{callbacks:{label:i=>{
+          const was=P.before[i.dataset.label][i.dataIndex], now=i.raw;
+          return `${i.dataset.label}: ${now}` + (was!==now ? ` (was ${was})` : '');
+        }}}},
+      scales:{x:{stacked:true,grid:{color:'#EFE7D2'}}, y:{stacked:true,grid:{display:false}}}}
+  });
+
+  // Country explorer
+  const sel = document.getElementById('e_countrySelect');
+  EUR.country.forEach((c,i)=>{
+    const n = c.a.reduce((x,y)=>x+y,0);
+    const changed = c.a.some((v,k)=>v!==c.b[k]);
+    const o = document.createElement('option'); o.value=i; o.textContent=`${c.name} (n=${n})${changed?'  ● changed':''}`;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change',e=>renderEurCountry(+e.target.value));
+  sel.value = 1; renderEurCountry(1);   // Ireland · SAINS IKHTISAS (largest change)
+
+  // SES
+  renderEurSes('count');
+  document.querySelectorAll('#e-ses-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('#e-ses-tabs .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); renderEurSes(t.dataset.mode);
+  }));
+  const lg = document.getElementById('e_sesLegend');
+  bandNames.forEach(b=>lg.insertAdjacentHTML('beforeend',`<div class="legend-item"><div class="legend-dot" style="background:${bandColors[b]}"></div>${b}</div>`));
+
+  // Subjects
+  renderEurSubjects('after');
+  document.querySelectorAll('#e-subj-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('#e-subj-tabs .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); renderEurSubjects(t.dataset.mode);
+  }));
+
+  // Core
+  eurCharts.tok = miniCompare('e_tokChart', EUR.tok);
+  eurCharts.ee = miniCompare('e_eeChart', EUR.ee);
+  eurCharts.bonus = miniCompare('e_bonusChart', EUR.bonus);
+}
+
+/* ---------- Page switcher ---------- */
+function showPage(name){
+  const eur = name==='eur';
+  document.getElementById('page-orig').hidden = eur;
+  document.getElementById('page-eur').hidden = !eur;
+  document.getElementById('nav-orig').hidden = eur;
+  document.getElementById('nav-eur').hidden = !eur;
+  document.querySelectorAll('.pagebtn').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
+  window.scrollTo({top:0});
+  if(eur) initEur();
+  Object.values(Chart.instances).forEach(c=>c.resize());
+  try{ history.replaceState(null,'', null); }catch(e){}
+}
+document.querySelectorAll('.pagebtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+initEur();  // landing page = Analysis after EUR
+
 </script>
 </body>
 </html>
