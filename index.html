@@ -191,6 +191,9 @@
 
   /* ===== PAGE SWITCHER + EUR ADDITIONS ===== */
   [hidden]{display:none !important;}
+  .chg-note{font-size:12px; color:var(--muted); margin-top:12px; line-height:1.9;}
+  .chg-note b{color:var(--navy);}
+  .chip.flat{background:#EFE7D2; color:#5B5440;}
   .logo-strip{display:flex; align-items:center; gap:14px; background:var(--cream); padding:8px 16px; border-radius:14px; width:fit-content; max-width:100%; margin-bottom:24px; box-shadow:0 6px 20px rgba(0,0,0,.25);}
   .logo-strip img{display:block; height:56px; width:auto;}
   .logo-strip img.logo-mara{height:66px;}
@@ -606,9 +609,12 @@
       <p>Grade distributions after EUR, shown against the original results.</p>
     </div>
     <div class="grid g3">
-      <div class="panel"><h3>Theory of Knowledge</h3><div class="chart-box" style="height:240px;"><canvas id="e_tokChart"></canvas></div></div>
-      <div class="panel"><h3>Extended Essay</h3><div class="chart-box" style="height:240px;"><canvas id="e_eeChart"></canvas></div></div>
-      <div class="panel"><h3>Bonus Points Awarded</h3><div class="chart-box" style="height:240px;"><canvas id="e_bonusChart"></canvas></div></div>
+      <div class="panel"><h3>Theory of Knowledge</h3><div class="chart-box" style="height:240px;"><canvas id="e_tokChart"></canvas></div>
+        <div class="chg-note"><b>Changed after EUR:</b> <span class="chip up">A +1</span> (64 → 65) <span class="chip flat">C −1</span> (41 → 40)</div></div>
+      <div class="panel"><h3>Extended Essay</h3><div class="chart-box" style="height:240px;"><canvas id="e_eeChart"></canvas></div>
+        <div class="chg-note"><b>Changed after EUR:</b> <span class="chip up">A +1</span> (75 → 76) <span class="chip flat">B −1</span> (120 → 119) <span class="chip flat">C +1</span> (65 → 66) <span class="chip up">D −1</span> (4 → 3)</div></div>
+      <div class="panel"><h3>Bonus Points Awarded</h3><div class="chart-box" style="height:240px;"><canvas id="e_bonusChart"></canvas></div>
+        <div class="chg-note"><b>Changed after EUR:</b> <span class="chip up">3 pts +1</span> (93 → 94) <span class="chip up">0 pts −1</span> (2 → 1)<br>The 0 pts bar is very small, so its change is easy to miss. 2 pts and 1 pt are unchanged in total. Counts show net change only, so movement between groups is not shown.</div></div>
     </div>
     <div class="insight">TOK grade A <b>64 → 65</b> and C <b>41 → 40</b>. Extended Essay A <b>75 → 76</b>, B <b>120 → 119</b>, C <b>65 → 66</b>, D <b>4 → 3</b>. Bonus points: 3 pts <b>93 → 94</b>, 0 pts <b>2 → 1</b>.</div>
   </div>
